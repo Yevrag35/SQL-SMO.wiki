@@ -10,6 +10,7 @@
 * [[Get-SMODatabase]]
 * [[Get-SMOTable]]
 * [[New-SMO]]
+* [[Set-SMOConfiguration]]
 * [[Set-SMOContext]]
 * [[Set-SQLMemoryLimit]]
 
