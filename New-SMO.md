@@ -7,7 +7,11 @@ Creates a SQL Management Object.
 
 ### AllParameters
 ```
-New-SMO [[-ServerName] [<string>]] [[-InstanceName] [<string>]] [-SQLCredential] [<CommonParameters>]
+New-SMO -ServerName [<string>] [[-InstanceName] [<string>]] [[-SQLCredential] [<pscredential>]] [<CommonParameters>]
+```
+### UsingSSL
+```
+New-SMO -ServerName [<string>] [[-InstanceName] [<string>]] [[-SQLCredential] [<pscredential>]] -EncryptConnection [-TrustServerCertificate [<bool>]] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -18,7 +22,7 @@ Creates a SQL Management Object against the specified SQL server/instance using 
 ### All Parameters
 
 ```powershell
-C:\PS> $smo = New-SMO -ServerName "sql.contoso.com" -InstanceName "DataWarehouse" -SQLCredential (Get-Credential sa)
+C:\PS> $smo = New-SMO -ServerName "sql.contoso.com" -InstanceName "DataWarehouse" -SQLCredential (Get-Credential sa) -EncryptConnection -TrustServerCertificate $false
 ```
 
 ## PARAMETERS
@@ -52,16 +56,44 @@ Pipeline Input: False
 ```
 
 ### SQLCredential
-
+The SQL login credentials used in the connection string.
 
 ```yaml
-Type: 
+Type: pscredential
 Parameter Sets: AllParameters
 Aliases: 
 
 Required: false
 Position: named
 Default Value: 
+Pipeline Input: false
+```
+
+### EncryptionConnection
+Specifies to use an SSL connection to the instance.
+
+```yaml
+Type: SwitchParameter
+ParameterSets: UsingSSL
+Aliases:
+
+Required: true
+Position: named
+Default Value:
+Pipeline Input: false
+```
+
+### TrustServerCertificate
+Specifies to either whether to implicitly trust the SSL certificate that is presented from the SQL instance.  A '$false' value indicates that the server certificate must be properly signed and trusted by both parties.
+
+```yaml
+Type: bool
+ParameterSets: UsingSSL
+Aliases: 
+
+Required: false
+Position: named
+Default Value: $false
 Pipeline Input: false
 ```
 
